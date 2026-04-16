@@ -3,20 +3,34 @@ info:
   # Do not change the title, if the title changes, the import paths will be broken
   title: Api
   version: 0.1.0
-  description: API specification
+  description: Alpha Score Labs API specification
 servers:
   - url: /api
     description: Base API path
 tags:
   - name: health
     description: Health operations
+  - name: projects
+    description: Assessment project operations
+  - name: assessments
+    description: Individual assessment operations
+  - name: skills
+    description: Skill and cluster operations
+  - name: scorecards
+    description: Scorecard and scoring operations
+  - name: comparison-rules
+    description: Peer comparison rule configuration
+  - name: insights
+    description: Peer comparison insights and AI narratives
+  - name: dashboard
+    description: Dashboard summary operations
+
 paths:
   /healthz:
     get:
       operationId: healthCheck
       tags: [health]
       summary: Health check
-      description: Returns server health status
       responses:
         "200":
           description: Healthy
@@ -24,6 +38,637 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/HealthStatus"
+
+  /projects:
+    get:
+      operationId: listProjects
+      tags: [projects]
+      summary: List all projects
+      responses:
+        "200":
+          description: List of projects
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Project"
+    post:
+      operationId: createProject
+      tags: [projects]
+      summary: Create a new project
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CreateProjectBody"
+      responses:
+        "201":
+          description: Created project
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Project"
+
+  /projects/{id}:
+    get:
+      operationId: getProject
+      tags: [projects]
+      summary: Get a project by ID
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: Project
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Project"
+        "404":
+          description: Not found
+    put:
+      operationId: updateProject
+      tags: [projects]
+      summary: Update a project
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/UpdateProjectBody"
+      responses:
+        "200":
+          description: Updated project
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Project"
+    delete:
+      operationId: deleteProject
+      tags: [projects]
+      summary: Delete a project
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "204":
+          description: Deleted
+
+  /projects/{id}/assessments:
+    get:
+      operationId: listProjectAssessments
+      tags: [projects]
+      summary: List assessments for a project
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: Assessments
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Assessment"
+
+  /assessments:
+    get:
+      operationId: listAssessments
+      tags: [assessments]
+      summary: List all assessments
+      responses:
+        "200":
+          description: Assessments
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Assessment"
+    post:
+      operationId: createAssessment
+      tags: [assessments]
+      summary: Create a new assessment
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CreateAssessmentBody"
+      responses:
+        "201":
+          description: Created assessment
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Assessment"
+
+  /assessments/{id}:
+    get:
+      operationId: getAssessment
+      tags: [assessments]
+      summary: Get an assessment by ID
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: Assessment
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Assessment"
+        "404":
+          description: Not found
+    put:
+      operationId: updateAssessment
+      tags: [assessments]
+      summary: Update an assessment
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/UpdateAssessmentBody"
+      responses:
+        "200":
+          description: Updated assessment
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Assessment"
+    delete:
+      operationId: deleteAssessment
+      tags: [assessments]
+      summary: Delete an assessment
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "204":
+          description: Deleted
+
+  /skill-clusters:
+    get:
+      operationId: listSkillClusters
+      tags: [skills]
+      summary: List all skill clusters
+      responses:
+        "200":
+          description: Skill clusters
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/SkillCluster"
+    post:
+      operationId: createSkillCluster
+      tags: [skills]
+      summary: Create a skill cluster
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CreateSkillClusterBody"
+      responses:
+        "201":
+          description: Created cluster
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/SkillCluster"
+
+  /skill-clusters/{id}:
+    get:
+      operationId: getSkillCluster
+      tags: [skills]
+      summary: Get skill cluster
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: Cluster
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/SkillCluster"
+    put:
+      operationId: updateSkillCluster
+      tags: [skills]
+      summary: Update a skill cluster
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/UpdateSkillClusterBody"
+      responses:
+        "200":
+          description: Updated cluster
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/SkillCluster"
+    delete:
+      operationId: deleteSkillCluster
+      tags: [skills]
+      summary: Delete a skill cluster
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "204":
+          description: Deleted
+
+  /skills:
+    get:
+      operationId: listSkills
+      tags: [skills]
+      summary: List all skills
+      responses:
+        "200":
+          description: Skills
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Skill"
+    post:
+      operationId: createSkill
+      tags: [skills]
+      summary: Create a skill
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CreateSkillBody"
+      responses:
+        "201":
+          description: Created skill
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Skill"
+
+  /skills/{id}:
+    get:
+      operationId: getSkill
+      tags: [skills]
+      summary: Get a skill
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: Skill
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Skill"
+    put:
+      operationId: updateSkill
+      tags: [skills]
+      summary: Update a skill
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/UpdateSkillBody"
+      responses:
+        "200":
+          description: Updated skill
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Skill"
+    delete:
+      operationId: deleteSkill
+      tags: [skills]
+      summary: Delete a skill
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "204":
+          description: Deleted
+
+  /scorecards:
+    get:
+      operationId: listScorecards
+      tags: [scorecards]
+      summary: List all scorecards
+      responses:
+        "200":
+          description: Scorecards
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Scorecard"
+    post:
+      operationId: createScorecard
+      tags: [scorecards]
+      summary: Create a scorecard
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CreateScorecardBody"
+      responses:
+        "201":
+          description: Created scorecard
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Scorecard"
+
+  /scorecards/{id}:
+    get:
+      operationId: getScorecard
+      tags: [scorecards]
+      summary: Get a scorecard by ID
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: Scorecard
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Scorecard"
+        "404":
+          description: Not found
+
+  /scorecards/{id}/scores:
+    get:
+      operationId: listScorecardScores
+      tags: [scorecards]
+      summary: List scores for a scorecard
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: Scores with peer comparison insights
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ScorecardDetail"
+    post:
+      operationId: upsertSkillScore
+      tags: [scorecards]
+      summary: Upsert a skill score
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/UpsertSkillScoreBody"
+      responses:
+        "200":
+          description: Upserted score
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/SkillScore"
+
+  /comparison-rules:
+    get:
+      operationId: listComparisonRules
+      tags: [comparison-rules]
+      summary: List all comparison rule sets
+      responses:
+        "200":
+          description: Rule sets
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/ComparisonRuleSet"
+    post:
+      operationId: createComparisonRuleSet
+      tags: [comparison-rules]
+      summary: Create a comparison rule set
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CreateComparisonRuleSetBody"
+      responses:
+        "201":
+          description: Created rule set
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ComparisonRuleSet"
+
+  /comparison-rules/{id}:
+    get:
+      operationId: getComparisonRuleSet
+      tags: [comparison-rules]
+      summary: Get a comparison rule set
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: Rule set
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ComparisonRuleSet"
+    put:
+      operationId: updateComparisonRuleSet
+      tags: [comparison-rules]
+      summary: Update a comparison rule set
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/UpdateComparisonRuleSetBody"
+      responses:
+        "200":
+          description: Updated rule set
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ComparisonRuleSet"
+    delete:
+      operationId: deleteComparisonRuleSet
+      tags: [comparison-rules]
+      summary: Delete a comparison rule set
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "204":
+          description: Deleted
+
+  /insights/generate:
+    post:
+      operationId: generateInsightNarrative
+      tags: [insights]
+      summary: Generate AI narrative for a scorecard
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/GenerateNarrativeBody"
+      responses:
+        "200":
+          description: Generated narrative
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/InsightNarrative"
+
+  /dashboard/summary:
+    get:
+      operationId: getDashboardSummary
+      tags: [dashboard]
+      summary: Get dashboard summary statistics
+      responses:
+        "200":
+          description: Dashboard summary
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/DashboardSummary"
+
+  /dashboard/recent-activity:
+    get:
+      operationId: getRecentActivity
+      tags: [dashboard]
+      summary: Get recent activity feed
+      responses:
+        "200":
+          description: Recent activity
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/ActivityItem"
+
+  /dashboard/insight-distribution:
+    get:
+      operationId: getInsightDistribution
+      tags: [dashboard]
+      summary: Get distribution of insight tags across all scored assessments
+      responses:
+        "200":
+          description: Insight distribution
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/InsightDistribution"
+
+  /dashboard/top-performers:
+    get:
+      operationId: getTopPerformers
+      tags: [dashboard]
+      summary: Get top performing assessments by score
+      responses:
+        "200":
+          description: Top performers
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/PerformerSummary"
+
 components:
   schemas:
     HealthStatus:
@@ -34,3 +679,760 @@ components:
       required:
         - status
 
+    Project:
+      type: object
+      properties:
+        id:
+          type: integer
+        name:
+          type: string
+        description:
+          type: string
+          nullable: true
+        status:
+          type: string
+          enum: [draft, active, completed, archived]
+        comparisonEnabled:
+          type: boolean
+        comparisonRuleSetId:
+          type: integer
+          nullable: true
+        createdAt:
+          type: string
+        updatedAt:
+          type: string
+      required:
+        - id
+        - name
+        - status
+        - comparisonEnabled
+        - createdAt
+        - updatedAt
+
+    CreateProjectBody:
+      type: object
+      properties:
+        name:
+          type: string
+        description:
+          type: string
+          nullable: true
+        status:
+          type: string
+          enum: [draft, active, completed, archived]
+        comparisonEnabled:
+          type: boolean
+        comparisonRuleSetId:
+          type: integer
+          nullable: true
+      required:
+        - name
+
+    UpdateProjectBody:
+      type: object
+      properties:
+        name:
+          type: string
+        description:
+          type: string
+          nullable: true
+        status:
+          type: string
+          enum: [draft, active, completed, archived]
+        comparisonEnabled:
+          type: boolean
+        comparisonRuleSetId:
+          type: integer
+          nullable: true
+
+    Assessment:
+      type: object
+      properties:
+        id:
+          type: integer
+        projectId:
+          type: integer
+        subjectName:
+          type: string
+        subjectRole:
+          type: string
+          nullable: true
+        subjectUnit:
+          type: string
+          nullable: true
+        subjectGeography:
+          type: string
+          nullable: true
+        cohort:
+          type: string
+          nullable: true
+        status:
+          type: string
+          enum: [draft, in_progress, complete, reviewed]
+        overallScore:
+          type: number
+          nullable: true
+        createdAt:
+          type: string
+        updatedAt:
+          type: string
+      required:
+        - id
+        - projectId
+        - subjectName
+        - status
+        - createdAt
+        - updatedAt
+
+    CreateAssessmentBody:
+      type: object
+      properties:
+        projectId:
+          type: integer
+        subjectName:
+          type: string
+        subjectRole:
+          type: string
+          nullable: true
+        subjectUnit:
+          type: string
+          nullable: true
+        subjectGeography:
+          type: string
+          nullable: true
+        cohort:
+          type: string
+          nullable: true
+        status:
+          type: string
+          enum: [draft, in_progress, complete, reviewed]
+      required:
+        - projectId
+        - subjectName
+
+    UpdateAssessmentBody:
+      type: object
+      properties:
+        subjectName:
+          type: string
+        subjectRole:
+          type: string
+          nullable: true
+        subjectUnit:
+          type: string
+          nullable: true
+        subjectGeography:
+          type: string
+          nullable: true
+        cohort:
+          type: string
+          nullable: true
+        status:
+          type: string
+          enum: [draft, in_progress, complete, reviewed]
+        overallScore:
+          type: number
+          nullable: true
+
+    SkillCluster:
+      type: object
+      properties:
+        id:
+          type: integer
+        name:
+          type: string
+        description:
+          type: string
+          nullable: true
+        weight:
+          type: number
+        skills:
+          type: array
+          items:
+            $ref: "#/components/schemas/Skill"
+      required:
+        - id
+        - name
+        - weight
+
+    CreateSkillClusterBody:
+      type: object
+      properties:
+        name:
+          type: string
+        description:
+          type: string
+          nullable: true
+        weight:
+          type: number
+      required:
+        - name
+        - weight
+
+    UpdateSkillClusterBody:
+      type: object
+      properties:
+        name:
+          type: string
+        description:
+          type: string
+          nullable: true
+        weight:
+          type: number
+
+    Skill:
+      type: object
+      properties:
+        id:
+          type: integer
+        clusterId:
+          type: integer
+        name:
+          type: string
+        description:
+          type: string
+          nullable: true
+        maxScore:
+          type: number
+        weight:
+          type: number
+      required:
+        - id
+        - clusterId
+        - name
+        - maxScore
+        - weight
+
+    CreateSkillBody:
+      type: object
+      properties:
+        clusterId:
+          type: integer
+        name:
+          type: string
+        description:
+          type: string
+          nullable: true
+        maxScore:
+          type: number
+        weight:
+          type: number
+      required:
+        - clusterId
+        - name
+        - maxScore
+        - weight
+
+    UpdateSkillBody:
+      type: object
+      properties:
+        name:
+          type: string
+        description:
+          type: string
+          nullable: true
+        maxScore:
+          type: number
+        weight:
+          type: number
+
+    Scorecard:
+      type: object
+      properties:
+        id:
+          type: integer
+        assessmentId:
+          type: integer
+        assessorType:
+          type: string
+          enum: [self, manager, peer, direct_report, external]
+        assessorName:
+          type: string
+          nullable: true
+        status:
+          type: string
+          enum: [draft, submitted, approved]
+        createdAt:
+          type: string
+      required:
+        - id
+        - assessmentId
+        - assessorType
+        - status
+        - createdAt
+
+    CreateScorecardBody:
+      type: object
+      properties:
+        assessmentId:
+          type: integer
+        assessorType:
+          type: string
+          enum: [self, manager, peer, direct_report, external]
+        assessorName:
+          type: string
+          nullable: true
+      required:
+        - assessmentId
+        - assessorType
+
+    SkillScore:
+      type: object
+      properties:
+        id:
+          type: integer
+        scorecardId:
+          type: integer
+        skillId:
+          type: integer
+        score:
+          type: number
+        notes:
+          type: string
+          nullable: true
+        insightTag:
+          type: string
+          nullable: true
+        comparisonLabel:
+          type: string
+          nullable: true
+        groupAverage:
+          type: number
+          nullable: true
+        variance:
+          type: number
+          nullable: true
+      required:
+        - id
+        - scorecardId
+        - skillId
+        - score
+
+    UpsertSkillScoreBody:
+      type: object
+      properties:
+        skillId:
+          type: integer
+        score:
+          type: number
+        notes:
+          type: string
+          nullable: true
+      required:
+        - skillId
+        - score
+
+    ScorecardDetail:
+      type: object
+      properties:
+        scorecard:
+          $ref: "#/components/schemas/Scorecard"
+        skillScores:
+          type: array
+          items:
+            $ref: "#/components/schemas/EnrichedSkillScore"
+        clusterScores:
+          type: array
+          items:
+            $ref: "#/components/schemas/ClusterScore"
+        overallScore:
+          type: number
+          nullable: true
+        overallGroupAverage:
+          type: number
+          nullable: true
+        overallVariance:
+          type: number
+          nullable: true
+        overallComparisonLabel:
+          type: string
+          nullable: true
+        overallInsightTag:
+          type: string
+          nullable: true
+      required:
+        - scorecard
+        - skillScores
+        - clusterScores
+
+    EnrichedSkillScore:
+      type: object
+      properties:
+        id:
+          type: integer
+        skillId:
+          type: integer
+        skillName:
+          type: string
+        clusterId:
+          type: integer
+        clusterName:
+          type: string
+        score:
+          type: number
+        maxScore:
+          type: number
+        notes:
+          type: string
+          nullable: true
+        groupAverage:
+          type: number
+          nullable: true
+        variance:
+          type: number
+          nullable: true
+        comparisonLabel:
+          type: string
+          nullable: true
+        insightTag:
+          type: string
+          nullable: true
+        insightExplanation:
+          type: string
+          nullable: true
+        ruleTriggered:
+          type: string
+          nullable: true
+      required:
+        - id
+        - skillId
+        - skillName
+        - clusterId
+        - clusterName
+        - score
+        - maxScore
+
+    ClusterScore:
+      type: object
+      properties:
+        clusterId:
+          type: integer
+        clusterName:
+          type: string
+        score:
+          type: number
+        maxScore:
+          type: number
+        percentage:
+          type: number
+        groupAverage:
+          type: number
+          nullable: true
+        groupAveragePercentage:
+          type: number
+          nullable: true
+        variance:
+          type: number
+          nullable: true
+        comparisonLabel:
+          type: string
+          nullable: true
+        insightTag:
+          type: string
+          nullable: true
+      required:
+        - clusterId
+        - clusterName
+        - score
+        - maxScore
+        - percentage
+
+    ComparisonRuleSet:
+      type: object
+      properties:
+        id:
+          type: integer
+        name:
+          type: string
+        comparisonGroupSource:
+          type: string
+          enum: [cohort, role, geography, business_unit, assessor_group, custom]
+        metricType:
+          type: string
+          enum: [average, median, percentile, standard_deviation]
+        positiveVarianceThreshold:
+          type: number
+        negativeVarianceThreshold:
+          type: number
+        onParToleranceBand:
+          type: number
+        minimumGroupSize:
+          type: integer
+        enableHiddenStrength:
+          type: boolean
+        enableBlindSpot:
+          type: boolean
+        enableEmerging:
+          type: boolean
+        enableDevelopmentRisk:
+          type: boolean
+        enableAligned:
+          type: boolean
+        applyAtSkillLevel:
+          type: boolean
+        applyAtClusterLevel:
+          type: boolean
+        applyAtOverallLevel:
+          type: boolean
+        isActive:
+          type: boolean
+        createdAt:
+          type: string
+        updatedAt:
+          type: string
+      required:
+        - id
+        - name
+        - comparisonGroupSource
+        - metricType
+        - positiveVarianceThreshold
+        - negativeVarianceThreshold
+        - onParToleranceBand
+        - minimumGroupSize
+        - enableHiddenStrength
+        - enableBlindSpot
+        - enableEmerging
+        - enableDevelopmentRisk
+        - enableAligned
+        - applyAtSkillLevel
+        - applyAtClusterLevel
+        - applyAtOverallLevel
+        - isActive
+        - createdAt
+        - updatedAt
+
+    CreateComparisonRuleSetBody:
+      type: object
+      properties:
+        name:
+          type: string
+        comparisonGroupSource:
+          type: string
+          enum: [cohort, role, geography, business_unit, assessor_group, custom]
+        metricType:
+          type: string
+          enum: [average, median, percentile, standard_deviation]
+        positiveVarianceThreshold:
+          type: number
+        negativeVarianceThreshold:
+          type: number
+        onParToleranceBand:
+          type: number
+        minimumGroupSize:
+          type: integer
+        enableHiddenStrength:
+          type: boolean
+        enableBlindSpot:
+          type: boolean
+        enableEmerging:
+          type: boolean
+        enableDevelopmentRisk:
+          type: boolean
+        enableAligned:
+          type: boolean
+        applyAtSkillLevel:
+          type: boolean
+        applyAtClusterLevel:
+          type: boolean
+        applyAtOverallLevel:
+          type: boolean
+        isActive:
+          type: boolean
+      required:
+        - name
+        - comparisonGroupSource
+        - metricType
+        - positiveVarianceThreshold
+        - negativeVarianceThreshold
+        - onParToleranceBand
+        - minimumGroupSize
+
+    UpdateComparisonRuleSetBody:
+      type: object
+      properties:
+        name:
+          type: string
+        comparisonGroupSource:
+          type: string
+          enum: [cohort, role, geography, business_unit, assessor_group, custom]
+        metricType:
+          type: string
+          enum: [average, median, percentile, standard_deviation]
+        positiveVarianceThreshold:
+          type: number
+        negativeVarianceThreshold:
+          type: number
+        onParToleranceBand:
+          type: number
+        minimumGroupSize:
+          type: integer
+        enableHiddenStrength:
+          type: boolean
+        enableBlindSpot:
+          type: boolean
+        enableEmerging:
+          type: boolean
+        enableDevelopmentRisk:
+          type: boolean
+        enableAligned:
+          type: boolean
+        applyAtSkillLevel:
+          type: boolean
+        applyAtClusterLevel:
+          type: boolean
+        applyAtOverallLevel:
+          type: boolean
+        isActive:
+          type: boolean
+
+    GenerateNarrativeBody:
+      type: object
+      properties:
+        scorecardId:
+          type: integer
+        includeClusterLevel:
+          type: boolean
+        includeSkillLevel:
+          type: boolean
+      required:
+        - scorecardId
+
+    InsightNarrative:
+      type: object
+      properties:
+        scorecardId:
+          type: integer
+        narrative:
+          type: string
+        keyStrengths:
+          type: array
+          items:
+            type: string
+        developmentAreas:
+          type: array
+          items:
+            type: string
+        insightTags:
+          type: array
+          items:
+            type: string
+        generatedAt:
+          type: string
+      required:
+        - scorecardId
+        - narrative
+        - keyStrengths
+        - developmentAreas
+        - insightTags
+        - generatedAt
+
+    DashboardSummary:
+      type: object
+      properties:
+        totalProjects:
+          type: integer
+        activeProjects:
+          type: integer
+        totalAssessments:
+          type: integer
+        completedAssessments:
+          type: integer
+        totalScorecards:
+          type: integer
+        averageOverallScore:
+          type: number
+          nullable: true
+        hiddenStrengthCount:
+          type: integer
+        blindSpotCount:
+          type: integer
+        alignedCount:
+          type: integer
+        emergingDifferentiatorCount:
+          type: integer
+        developmentRiskCount:
+          type: integer
+      required:
+        - totalProjects
+        - activeProjects
+        - totalAssessments
+        - completedAssessments
+        - totalScorecards
+        - hiddenStrengthCount
+        - blindSpotCount
+        - alignedCount
+        - emergingDifferentiatorCount
+        - developmentRiskCount
+
+    ActivityItem:
+      type: object
+      properties:
+        id:
+          type: integer
+        type:
+          type: string
+          enum: [project_created, assessment_created, scorecard_submitted, insight_generated, score_updated]
+        description:
+          type: string
+        entityName:
+          type: string
+        createdAt:
+          type: string
+      required:
+        - id
+        - type
+        - description
+        - entityName
+        - createdAt
+
+    InsightDistribution:
+      type: object
+      properties:
+        hiddenStrength:
+          type: integer
+        blindSpot:
+          type: integer
+        aligned:
+          type: integer
+        emergingDifferentiator:
+          type: integer
+        developmentRisk:
+          type: integer
+        total:
+          type: integer
+      required:
+        - hiddenStrength
+        - blindSpot
+        - aligned
+        - emergingDifferentiator
+        - developmentRisk
+        - total
+
+    PerformerSummary:
+      type: object
+      properties:
+        assessmentId:
+          type: integer
+        subjectName:
+          type: string
+        subjectRole:
+          type: string
+          nullable: true
+        projectName:
+          type: string
+        overallScore:
+          type: number
+        overallGroupAverage:
+          type: number
+          nullable: true
+        insightTag:
+          type: string
+          nullable: true
+        comparisonLabel:
+          type: string
+          nullable: true
+      required:
+        - assessmentId
+        - subjectName
+        - projectName
+        - overallScore

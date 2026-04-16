@@ -1,0 +1,105 @@
+Absolutely. Here is an additional feature section you can add into the specification to strengthen the peer comparison capability.
+
+## 5.9 Enhanced Peer Comparison Logic and Insight Classification
+
+The platform must include a configurable peer comparison engine that allows administrators to define the logic used to interpret an individual’s performance against a selected comparison group. This should go beyond showing simple score differences and should generate meaningful classifications and insights based on configurable rules.
+
+### Purpose
+
+This feature will allow the system to translate comparative performance data into clearer developmental signals, making it easier for users to identify whether an individual is performing above, below, or in line with their peer group, and whether that pattern suggests hidden strengths, blind spots, or alignment.
+
+### Functional requirements
+
+The system must allow users to define peer comparison criteria at template or project level, including:
+
+* Comparison group logic, for example cohort, role, geography, business unit, assessor group, or custom segment
+* Thresholds for difference from average, for example plus or minus 0.3 on a 5-point scale, or plus or minus 5 percentage points
+* Labels for comparison outcomes, for example Above Group Average, Below Group Average, On Par with Group Average
+* Logic bands for identifying development patterns such as Hidden Strengths, Blind Spots, or Aligned Ratings
+* Different comparison rules for different skill clusters or score types where needed
+* Rules for minimum peer group size before a comparison is shown
+* Rules for whether comparison is based on average, median, percentile, or standard deviation from the group norm
+
+### Example configurable comparison rules
+
+The platform should support rules such as:
+
+* If individual score is greater than group average by more than the defined threshold, classify as Above Group Average
+* If individual score is lower than group average by more than the defined threshold, classify as Below Group Average
+* If individual score falls within the threshold range, classify as On Par with Group Average
+
+The platform should also support more advanced logic such as:
+
+* Hidden Strength: where an individual performs materially above the group average in one or more skills, particularly where self-perception or prior ratings were lower
+* Blind Spot: where an individual performs materially below the group average in one or more skills, particularly where self-perception or other inputs suggest stronger confidence
+* Aligned: where individual performance is broadly in line with peer benchmarks and other evidence sources
+* Emerging Differentiator: where an individual consistently exceeds peer averages across a whole skill cluster
+* Development Risk Area: where an individual is below peer average across multiple related skills within a cluster
+
+### Comparison logic configuration fields
+
+Suggested configuration fields include:
+
+* Comparison rule set name
+* Comparison group source
+* Metric type used, average, median, percentile, standard deviation
+* Positive variance threshold
+* Negative variance threshold
+* On-par tolerance band
+* Minimum comparison group size
+* Insight labels enabled
+* Priority order of rules
+* Whether logic applies at skill level, cluster level, or overall score level
+
+### Output requirements
+
+The scorecard output should display peer comparison insights in a clear and user-friendly way, including:
+
+* Group average by skill
+* Difference from group average
+* Comparison label, for example Above, Below, On Par
+* Insight tag where applicable, for example Hidden Strength, Blind Spot, Aligned
+* Optional explanatory note describing why that classification was triggered
+
+### Example outputs
+
+For a skill:
+
+* Stakeholder Communication, 3.2 out of 5, Group Average 3.8, Below Group Average, Blind Spot
+
+For a cluster:
+
+* Technical Skills, 84%, Group Average 77%, Above Group Average, Emerging Differentiator
+
+For overall performance:
+
+* Overall Score, 4.1 out of 5, Group Average 4.0, On Par with Group Average, Aligned
+
+### AI agent integration
+
+The AI review agent must use this peer comparison logic as part of its narrative generation. Where classifications such as Hidden Strength, Blind Spot, or Aligned are triggered, the agent should incorporate them into the development summary in a balanced and evidence-based way.
+
+For example:
+“The data suggests a hidden strength in analytical problem-solving, where performance is materially above the cohort average. By contrast, stakeholder communication appears to be a blind spot, with results below the peer benchmark despite otherwise solid technical performance.”
+
+### Business rules
+
+* Peer comparison insights must only be generated where the minimum peer group size has been met.
+* Thresholds must be configurable and not hard coded.
+* Comparison logic must be transparent and viewable by authorised users.
+* Insight labels must be traceable back to the rule that triggered them.
+* Users must be able to switch comparison logic on or off at template or project level.
+
+### Acceptance criteria
+
+This feature will be considered complete when:
+
+* An admin can configure peer comparison thresholds and logic rules
+* The system can classify performance as Above, Below, or On Par with the selected group average
+* The system can generate tags such as Hidden Strength, Blind Spot, and Aligned based on defined rules
+* These outputs appear correctly at skill, cluster, and overall score level where enabled
+* The AI summary uses these classifications appropriately in its narrative output
+
+You could also update the earlier section title from “Peer Comparison and Benchmarks” to “Peer Comparison, Benchmarks, and Insight Logic” so it is clear that the application does more than basic averaging.
+
+I can also fold this into the full specification and give you a clean revised version in one piece.
